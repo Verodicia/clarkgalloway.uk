@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b143b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Catchphrase Buzzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/play.css" />
+</head>
+<body>
+  <main class="phone-shell">
+    <!-- Top Mini Status Bar -->
+    <header class="mini-header">
+      <div class="mini-brand">★ CATCHPHRASE</div>
+      <div id="connPill" class="conn-pill">Connecting…</div>
+    </header>
+
+    <!-- 1. JOIN CARD -->
+    <section id="joinView" class="card">
+      <h1>Join the Show!</h1>
+      <p class="sub">Pick your name, avatar &amp; team to play solo or co-op!</p>
+
+      <div id="roomCodeBox" class="hidden">
+        <label class="field">
+          <span>Room Code (shown on TV)</span>
+          <input id="roomCodeInput" type="text" maxlength="6" placeholder="e.g. ABCD" autocomplete="off" style="text-transform:uppercase;letter-spacing:0.18em;font-weight:800;text-align:center;" />
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Your Name</span>
+        <input id="nameInput" type="text" maxlength="18" placeholder="e.g. Mom, Dad, Maya…" autocomplete="nickname" />
+      </label>
+
+      <div class="picker-block">
+        <span class="picker-label">Your Avatar</span>
+        <div id="avatarPicker" class="avatar-grid"></div>
+      </div>
+
+      <div class="picker-block">
+        <span class="picker-label">Pick Your Team (Co-op)</span>
+        <div id="teamPickerGrid" class="team-picker-grid"></div>
+      </div>
+
+      <div id="customTeamFields" class="hidden">
+        <label class="field">
+          <span>New Team Name</span>
+          <input id="customTeamInput" type="text" maxlength="18" placeholder="e.g. The Kids, Grandma's Crew…" />
+        </label>
+      </div>
+
+      <div id="colorPickerBlock" class="picker-block hidden">
+        <span class="picker-label">Podium Color</span>
+        <div id="colorPicker" class="swatch-row"></div>
+      </div>
+
+      <button id="joinBtn" class="big-gold-btn" type="button">🔔 JOIN TEAM RED</button>
+      <div class="divider"><span>OR</span></div>
+      <button id="joinHostBtn" class="host-join-btn" type="button">🎤 Join as Show Host (See Answers &amp; Judge)</button>
+    </section>
+
+    <!-- 2. PLAYER CONTROLLER VIEW -->
+    <section id="playerView" class="player-view hidden">
+      <div class="player-badge" id="playerBadge">
+        <span id="myAvatar" class="pb-avatar">😎</span>
+        <div class="pb-info">
+          <div id="myName" class="pb-name">Player</div>
+          <div id="myPhaseHint" class="pb-sub">Waiting in lobby…</div>
+          <div id="myTeammatesRow" class="teammates-pill-row hidden"></div>
+        </div>
+        <div id="myScore" class="pb-score">0</div>
+      </div>
+
+      <!-- Lobby Ready / Test Buzzer -->
+      <div id="pLobby" class="panel">
+        <button id="testBuzzBtn" class="dome-btn dome-gold" type="button">
+          <span>TEST<br/>BUZZER 🔔</span>
+        </button>
+        <button id="readyBtn" class="outline-btn" type="button">✅ I'm Ready!</button>
+        <button id="switchTeamBtn" class="outline-btn" type="button">🔄 Switch Team</button>
+        <div class="react-bar">
+          <button class="react-btn" data-emoji="👏" type="button">👏</button>
+          <button class="react-btn" data-emoji="😂" type="button">😂</button>
+          <button class="react-btn" data-emoji="😱" type="button">😱</button>
+          <button class="react-btn" data-emoji="🔥" type="button">🔥</button>
+        </div>
+      </div>
+
+      <!-- Live Buzzer Dome (Starter & Toss-Up) -->
+      <div id="pBuzzer" class="panel hidden">
+        <div id="buzzerStatusText" class="status-banner">WATCH THE TV SCREEN!</div>
+        <button id="buzzBtn" class="dome-btn dome-red" type="button">
+          <span>BUZZ!</span>
+        </button>
+        <div class="react-bar compact">
+          <button class="react-btn" data-emoji="👏" type="button">👏</button>
+          <button class="react-btn" data-emoji="😂" type="button">😂</button>
+          <button class="react-btn" data-emoji="😱" type="button">😱</button>
+          <button class="react-btn" data-emoji="🔥" type="button">🔥</button>
+        </div>
+      </div>
+
+      <!-- Answer Input Panel (when YOU buzzed or have Bonus Guess) -->
+      <div id="pAnswer" class="panel hidden">
+        <div class="status-banner active" id="answerPrompt">YOU BUZZED FIRST! ⚡</div>
+        <div class="p-timer-track"><div id="pTimerFill" class="p-timer-fill"></div></div>
+        <form id="guessForm" class="guess-form">
+          <input id="guessInput" type="text" placeholder="Type the Catchphrase…" autocomplete="off" autocorrect="off" spellcheck="false" />
+          <button id="submitGuessBtn" class="big-gold-btn" type="submit">SUBMIT ANSWER</button>
+        </form>
+        <p class="shout-tip">Or just shout it out loud! 📣</p>
+        <button id="passBonusBtn" class="outline-btn hidden" type="button">PASS (Keep Tiles for Later)</button>
+        <div id="selfJudgeRow" class="self-judge hidden">
+          <button id="sjCorrect" class="sj-btn sj-green" type="button">✅ Got It!</button>
+          <button id="sjWrong" class="sj-btn sj-red" type="button">❌ Missed</button>
+        </div>
+      </div>
+
+      <!-- 3x3 Bonus Window Picker (1-9) -->
+      <div id="pWindowPicker" class="panel hidden">
+        <div class="status-banner active" id="pWindowPrompt">PICK 1 WINDOW (1–9)!</div>
+        <div id="pWindowGrid" class="window-picker-grid"></div>
+        <button id="pRandomWindowBtn" class="big-gold-btn" type="button">🎲 Open Random Window</button>
+      </div>
+
+      <!-- Super Catchphrase 5x5 Pad -->
+      <div id="pSuper" class="panel hidden">
+        <div class="super-phone-top">
+          <span id="pSuperLabel">SUPER CATCHPHRASE</span>
+          <span id="pSuperClock" class="p-super-clock">60.0</span>
+        </div>
+        <div id="pSuperGrid" class="p-super-grid"></div>
+        <div id="pSuperAnswer" class="hidden">
+          <div class="status-banner active" id="pSuperCellTitle">Square A</div>
+          <form id="superGuessForm" class="guess-form">
+            <input id="superGuessInput" type="text" placeholder="Type the Catchphrase…" autocomplete="off" autocorrect="off" spellcheck="false" />
+            <button class="big-gold-btn" type="submit">SUBMIT</button>
+          </form>
+          <button id="passSuperBtn" class="outline-btn" type="button">↩ PASS / Pick Another Letter</button>
+        </div>
+      </div>
+
+      <!-- Wait / Game Over Message -->
+      <div id="pWait" class="panel hidden">
+        <div id="pWaitMsg" class="wait-msg">Watch the TV!</div>
+      </div>
+    </section>
+
+    <!-- 3. DEDICATED HOST MC REMOTE VIEW -->
+    <section id="hostView" class="host-view hidden">
+      <div class="host-top-card">
+        <span class="host-tag">🎤 SHOW HOST MC REMOTE — YOU CONTROL THE SHOW</span>
+        <div id="hostPhaseLabel" class="host-phase">LOBBY</div>
+        <div id="hostBuzzInfo" class="host-buzz-info"></div>
+      </div>
+
+      <!-- Host Lobby Settings & Start -->
+      <div id="hostLobbyCard" class="host-lobby-card hidden">
+        <div class="hl-row">
+          <span>Game Length</span>
+          <div class="hl-seg" data-hset="gameLength">
+            <button type="button" data-val="quick">Quick (2 Rds)</button>
+            <button type="button" data-val="standard">Classic (3 Rds)</button>
+          </div>
+        </div>
+        <div class="hl-row">
+          <span>Puzzle Pack</span>
+          <div class="hl-seg" data-hset="pack">
+            <button type="button" data-val="all">All</button>
+            <button type="button" data-val="christmas">🎄 Xmas</button>
+            <button type="button" data-val="easy">Easy</button>
+            <button type="button" data-val="custom-mix">Custom</button>
+          </div>
+        </div>
+        <label class="hl-check">
+          <input type="checkbox" id="hKidsHintsCheck" />
+          <span>Kids Mode: show letter boxes immediately</span>
+        </label>
+        <label class="hl-check">
+          <input type="checkbox" id="hCoopSuperCheck" />
+          <span>Family Co-op Super Catchphrase Finale</span>
+        </label>
+        <button id="hStartGameBtn" class="big-gold-btn" type="button">🎬 START THE SHOW!</button>
+      </div>
+
+      <div id="hostSecretCard" class="secret-card hidden">
+        <span class="sec-label">🔒 SECRET ANSWER (HOST ONLY)</span>
+        <div id="hostSecretAnswer" class="sec-answer">—</div>
+        <div id="hostSecretExplain" class="sec-explain"></div>
+        <div id="hostLastGuess" class="sec-guess hidden"></div>
+      </div>
+
+      <!-- Host Final Board Randomizer Status (BONUS_PICK — player stops via buzzer) -->
+      <div id="hostWindowCard" class="host-window-card hidden">
+        <div id="hostWindowPrompt" class="host-window-prompt">Random selector running…</div>
+      </div>
+
+      <!-- Host 5x5 Super Catchphrase Grid -->
+      <div id="hostSuperCard" class="host-window-card hidden">
+        <div class="super-phone-top">
+          <span>Pick Letter (A–Y)</span>
+          <span id="hSuperClock" class="p-super-clock">60.0</span>
+        </div>
+        <div id="hostSuperGrid" class="p-super-grid"></div>
+      </div>
+
+      <div id="hostDynamicActions" class="host-controls-grid"></div>
+
+      <div id="hostPlayersList" class="host-players"></div>
+      <div class="host-footer-btns">
+        <button id="hBackLobbyBtn" class="outline-btn danger-outline hidden" type="button">🚪 Exit Game</button>
+        <button id="switchToPlayerBtn" class="outline-btn" type="button">Switch to Player Buzzer</button>
+      </div>
+    </section>
+
+    <!-- Host Exit Game Confirmation Modal -->
+    <div id="exitConfirmModal" class="confirm-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="exitConfirmTitle">
+      <div class="confirm-dialog">
+        <h3 id="exitConfirmTitle">Exit Game?</h3>
+        <p>Are you sure you want to end this game and return everyone to the lobby?</p>
+        <div class="confirm-actions">
+          <button id="exitCancelBtn" class="h-btn h-slate" type="button">Cancel</button>
+          <button id="exitConfirmBtn" class="h-btn h-red" type="button">Yes, Exit Game</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="./js/play.js"></script>
+</body>
+</html>

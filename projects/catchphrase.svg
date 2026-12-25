@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="70%">
+      <stop offset="0%" stop-color="#2148b8" />
+      <stop offset="52%" stop-color="#0e1f5e" />
+      <stop offset="100%" stop-color="#060c26" />
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff2a6" />
+      <stop offset="45%" stop-color="#ffd94d" />
+      <stop offset="100%" stop-color="#e59c00" />
+    </linearGradient>
+    <linearGradient id="buzzer" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff6b84" />
+      <stop offset="55%" stop-color="#e61f42" />
+      <stop offset="100%" stop-color="#9e0e28" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="7" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)" />
+  <g opacity="0.12" fill="#ffd94d">
+    <polygon points="400,250 120,0 220,0" />
+    <polygon points="400,250 360,0 440,0" />
+    <polygon points="400,250 580,0 680,0" />
+    <polygon points="400,250 800,140 800,240" />
+    <polygon points="400,250 800,360 800,450" />
+    <polygon points="400,250 580,500 680,500" />
+    <polygon points="400,250 360,500 440,500" />
+    <polygon points="400,250 120,500 220,500" />
+    <polygon points="400,250 0,360 0,450" />
+    <polygon points="400,250 0,140 0,240" />
+  </g>
+  <!-- Outer frame (visible on modal) -->
+  <rect x="24" y="24" width="752" height="452" rx="28" fill="none" stroke="url(#gold)" stroke-width="5" opacity="0.55" />
+  <!-- 3x3 metallic bonus grid hint centered inside portrait safe zone -->
+  <g opacity="0.22" transform="translate(274,72)">
+    <rect x="0" y="0" width="76" height="58" rx="10" fill="#2c53c9" stroke="#ffd94d" stroke-width="2" />
+    <rect x="88" y="0" width="76" height="58" rx="10" fill="#2c53c9" stroke="#ffd94d" stroke-width="2" />
+    <rect x="176" y="0" width="76" height="58" rx="10" fill="#2c53c9" stroke="#ffd94d" stroke-width="2" />
+    <rect x="0" y="68" width="76" height="58" rx="10" fill="#2c53c9" stroke="#ffd94d" stroke-width="2" />
+    <rect x="88" y="68" width="76" height="58" rx="10" fill="#ffd94d" opacity="0.9" />
+    <rect x="176" y="68" width="76" height="58" rx="10" fill="#2c53c9" stroke="#ffd94d" stroke-width="2" />
+    <rect x="0" y="136" width="76" height="58" rx="10" fill="#2c53c9" stroke="#ffd94d" stroke-width="2" />
+    <rect x="88" y="136" width="76" height="58" rx="10" fill="#2c53c9" stroke="#ffd94d" stroke-width="2" />
+    <rect x="176" y="136" width="76" height="58" rx="10" fill="#2c53c9" stroke="#ffd94d" stroke-width="2" />
+  </g>
+  <!-- Stacked Title (fits cleanly inside both 4:5 portrait cards & 16:9 modals) -->
+  <g filter="url(#glow)" transform="translate(400,192) skewX(-6)">
+    <text x="0" y="6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="78" letter-spacing="4" fill="#6b3b00">CATCH</text>
+    <text x="0" y="0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="78" letter-spacing="4" fill="url(#gold)" stroke="#6e3e00" stroke-width="3">CATCH</text>
+    <text x="0" y="78" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="72" letter-spacing="4" fill="#6b3b00">PHRASE</text>
+    <text x="0" y="72" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="72" letter-spacing="4" fill="url(#gold)" stroke="#6e3e00" stroke-width="3">PHRASE</text>
+  </g>
+  <text x="400" y="308" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="800" font-size="20" letter-spacing="4" fill="#ffffff" opacity="0.95">SAY WHAT YOU SEE!</text>
+  <!-- Compact pill badge -->
+  <rect x="266" y="330" width="268" height="36" rx="18" fill="#08123b" stroke="#ffd94d" stroke-width="2" opacity="0.92" />
+  <text x="400" y="354" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700" font-size="14" letter-spacing="1.5" fill="#ffe68c">162 PUZZLES • LIVE BUZZERS</text>
+  <!-- Mini red buzzer icon -->
+  <g transform="translate(400,418)">
+    <ellipse cx="0" cy="8" rx="44" ry="15" fill="#040818" opacity="0.6" />
+    <ellipse cx="0" cy="0" rx="38" ry="15" fill="#70091c" />
+    <ellipse cx="0" cy="-8" rx="32" ry="12" fill="url(#buzzer)" stroke="#ffbcc8" stroke-width="2" />
+  </g>
+</svg>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Family Catchphrase — "Say What You See!"</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/tv.css" />
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- Top Gameshow Marquee Header -->
+    <header class="studio-header">
+      <div class="brand-cluster">
+        <div class="brand-badge">★ SAY WHAT YOU SEE! ★</div>
+        <h1 class="brand-title">CATCHPHRASE</h1>
+      </div>
+
+      <div id="roundHud" class="round-hud hidden">
+        <div class="hud-pill" id="hudRound">ROUND 1 / 3</div>
+        <div class="hud-pill hud-gold" id="hudPhase">STARTER 1 / 3</div>
+        <div class="hud-pill hud-points" id="hudWorth">100 PTS</div>
+      </div>
+
+      <div class="header-actions">
+        <button id="fullscreenBtn" class="icon-btn" type="button" title="Fullscreen TV App (F)">⛶ Fullscreen</button>
+        <button id="soundBtn" class="icon-btn" type="button" title="Toggle Audio">🔊 Sound On</button>
+        <button id="openBuilderBtn" class="icon-btn" type="button" title="Custom Family Puzzles">🎨 Custom</button>
+        <button id="lobbyResetBtn" class="icon-btn hidden" type="button" title="Back to Lobby">🏠 Lobby</button>
+      </div>
+    </header>
+
+    <!-- LOBBY VIEW -->
+    <section id="lobbyView" class="lobby-view">
+      <div class="lobby-left">
+        <div class="qr-card marquee-frame">
+          <div class="qr-head">
+            <span class="qr-tag">JOIN ON ANY WI-FI OR 5G</span>
+            <h2>Scan to Grab a Buzzer!</h2>
+          </div>
+          <div class="qr-img-wrap">
+            <img id="qrImage" alt="QR Code to join game on phone" src="" />
+          </div>
+          <div class="join-url-box">
+            <span id="roomCodeBadge" style="font-weight:900;color:#ffd94d;letter-spacing:0.14em;margin-right:8px;">ROOM: ----</span>
+            <span id="joinUrlText">Generating room…</span>
+            <select id="lanIpSelect" class="ip-select hidden" aria-label="Choose Wi-Fi network IP"></select>
+          </div>
+          <p class="qr-sub">
+            Or tap <strong>Join as Show Host</strong> on one phone to run the show &amp; see answers!
+            <button id="copyHostLinkBtn" type="button" class="mini-btn" style="margin-left:6px;vertical-align:middle;">📋 Copy Host Link</button>
+          </p>
+        </div>
+
+        <div class="lobby-settings marquee-frame">
+          <h3>Show Settings</h3>
+          <div class="setting-row">
+            <span>Game Length</span>
+            <div class="seg-group" data-setting="gameLength">
+              <button type="button" data-val="quick">Quick (2 Rds)</button>
+              <button type="button" data-val="standard" class="active">Classic (3 Rds)</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <span>Answer Mode</span>
+            <div class="seg-group" data-setting="answerMode">
+              <button type="button" data-val="hybrid" class="active">Type or Voice</button>
+              <button type="button" data-val="voice">Voice / Host</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <span>Puzzle Pack</span>
+            <div class="seg-group" data-setting="pack">
+              <button type="button" data-val="all" class="active">All (162)</button>
+              <button type="button" data-val="christmas">🎄 Xmas (42)</button>
+              <button type="button" data-val="easy">Family Easy</button>
+              <button type="button" data-val="custom-mix">Custom Mix</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <label class="toggle-line">
+              <input type="checkbox" id="kidsHintsCheck" />
+              <span>Kids Mode: show letter boxes immediately</span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <label class="toggle-line">
+              <input type="checkbox" id="coopSuperCheck" />
+              <span>Family Co-op Super Catchphrase Finale</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="lobby-right">
+        <div class="contestants-card marquee-frame">
+          <div class="contestants-head">
+            <div>
+              <span class="qr-tag">CONTESTANT PODIUMS</span>
+              <h2 id="whoPlayingHeading">Who's Playing? (<span id="playerCount">0/8</span>)</h2>
+            </div>
+            <div class="host-status-pill" id="hostStatusPill">No Host Phone — Auto Judge ON</div>
+          </div>
+
+          <div id="lobbyPlayerGrid" class="lobby-player-grid">
+            <div class="empty-players">
+              <p>📱 Scan the QR code from your phones to join!</p>
+              <p class="small">Or add couch keyboard players below (buzz with keys 1–4).</p>
+            </div>
+          </div>
+
+          <div class="lobby-footer-actions">
+            <button id="addLocalBtn" class="secondary-btn" type="button">➕ Add Keyboard Player</button>
+            <span id="tvHostLobbyNote" class="tv-host-note hidden">🎤 Host Phone Connected — Host will start the show!</span>
+            <button id="startShowBtn" class="primary-btn pulse-btn" type="button">🎬 START THE SHOW!</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE STAGE VIEW -->
+    <section id="stageView" class="stage-view hidden">
+      <div class="stage-layout">
+        <!-- Main 16:9 Studio Screen -->
+        <div class="stage-center">
+          <div class="screen-frame marquee-frame">
+            <div class="chase-lights" aria-hidden="true"></div>
+            <button id="stageFsBtn" class="stage-fs-btn" type="button" title="Fullscreen Main Viewport (V or Double-Click)">⛶ Fullscreen Board</button>
+
+            <!-- 60fps Canvas for Starters & Bonus Grid -->
+            <canvas id="stageCanvas" width="960" height="540"></canvas>
+
+            <!-- Catchphrase Title Cover Curtain (shown until Host reveals & starts timer) -->
+            <div id="titleCover" class="title-cover hidden" aria-hidden="true">
+              <div class="title-cover-rings"></div>
+              <div class="title-cover-content">
+                <span id="titleCoverMeta" class="title-cover-meta">ROUND 1 • 100 PTS</span>
+                <div class="title-cover-logo">CATCHPHRASE</div>
+                <div class="title-cover-sub">SAY WHAT YOU SEE!</div>
+                <div id="titleCoverStatus" class="title-cover-status">🎤 Waiting for Host to start the question…</div>
+              </div>
+            </div>
+
+            <!-- 5x5 Super Catchphrase Grid Overlay -->
+            <div id="superGridOverlay" class="super-grid-overlay hidden">
+              <div class="super-grid-header">
+                <span id="superFinalistTag">SUPER CATCHPHRASE</span>
+                <span id="superClock" class="super-clock">60.0</span>
+                <span class="super-bonus-tag">★ Center M = 2× Jackpot!</span>
+              </div>
+              <div id="superGridCells" class="super-grid-cells"></div>
+            </div>
+
+            <!-- Dynamic Event / Buzz / Reveal Banner -->
+            <div id="stageBanner" class="stage-banner hidden">
+              <div id="bannerTitle" class="banner-title"></div>
+              <div id="bannerSubtitle" class="banner-subtitle"></div>
+            </div>
+
+            <!-- Live Photo-Finish Toast -->
+            <div id="photoFinishToast" class="photo-finish hidden"></div>
+
+            <!-- Reveal Answer Card -->
+            <div id="revealCard" class="reveal-card hidden">
+              <div class="reveal-label" id="revealLabel">CORRECT ANSWER</div>
+              <div class="reveal-answer" id="revealAnswer"></div>
+              <div class="reveal-explain" id="revealExplain"></div>
+            </div>
+
+            <!-- Compact Floating HUD (shown only when main viewport is fullscreened) -->
+            <div id="stageFsHud" class="stage-fs-hud">
+              <div class="fs-hud-left">
+                <span id="fsHudPhase" class="hud-pill hud-gold">STARTER</span>
+                <span id="fsHudPoints" class="hud-pill hud-points hidden">100 PTS</span>
+                <span id="fsHudBuzzed" class="fs-hud-buzzed hidden"></span>
+                <span id="fsHudPattern" class="fs-hud-pattern"></span>
+              </div>
+              <div class="fs-hud-actions">
+                <button type="button" class="cb-btn cb-green" data-fs-act="correct" title="Correct (C)">✅</button>
+                <button type="button" class="cb-btn cb-amber" data-fs-act="close" title="Good, Not Right (G)">🤏</button>
+                <button type="button" class="cb-btn cb-red" data-fs-act="wrong" title="Wrong (X)">❌</button>
+                <button type="button" class="cb-btn cb-gold" data-fs-act="stop" title="Stop Randomizer (Space)">🛑</button>
+                <button type="button" class="cb-btn" data-fs-act="next" title="Next (N)">⏭</button>
+              </div>
+              <div class="fs-timer-track"><div id="fsTimerFill" class="timer-fill"></div></div>
+            </div>
+          </div>
+
+          <!-- Below-Screen Clue Hint & Answer Progress Bar -->
+          <div class="clue-bar">
+            <div id="clueCategory" class="clue-category">CLASSIC SAYING</div>
+            <div id="cluePattern" class="clue-pattern"></div>
+            <div id="clueHint" class="clue-hint"></div>
+            <div class="timer-track">
+              <div id="timerFill" class="timer-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage Right: Chippy Mascot & Speech Bubble -->
+        <aside class="chippy-panel">
+          <div class="chippy-bubble" id="chippyBubble">
+            Welcome to Catchphrase!
+          </div>
+          <canvas id="chippyCanvas" width="220" height="240"></canvas>
+          <div class="last-guess-box hidden" id="lastGuessBox">
+            <span class="lg-label">LAST GUESS</span>
+            <span class="lg-text" id="lastGuessText"></span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Bottom Contestant Podiums -->
+      <footer id="podiumStrip" class="podium-strip"></footer>
+    </section>
+
+    <!-- GAME OVER / FINALE VIEW -->
+    <section id="gameOverView" class="game-over-view hidden">
+      <div class="gameover-card marquee-frame">
+        <div class="qr-tag" id="gameOverTag">SHOW COMPLETE!</div>
+        <h2 id="gameOverHeading">Congratulations!</h2>
+        <p id="gameOverSub" class="gameover-sub"></p>
+
+        <div id="finalStandings" class="final-standings"></div>
+        <div id="superlativesRow" class="superlatives-row"></div>
+
+        <div class="gameover-actions">
+          <span id="tvHostGameOverNote" class="tv-host-note hidden">🎤 Waiting for Show Host to start next game…</span>
+          <button id="playAgainBtn" class="primary-btn" type="button">🎬 Play Again (Fresh Puzzles)</button>
+          <button id="backLobbyBtn" class="secondary-btn" type="button">🏠 Back to Lobby</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subtle Collapsible TV Couch / Host Control Bar -->
+    <div id="couchBar" class="couch-bar hidden">
+      <span class="couch-label">Couch Controls:</span>
+      <button id="judgeCorrectBtn" class="cb-btn cb-green" type="button" title="Shortcut: C">✅ Correct</button>
+      <button id="judgeCloseBtn" class="cb-btn cb-amber" type="button" title="Shortcut: G">🤏 Good, Not Right</button>
+      <button id="judgeWrongBtn" class="cb-btn cb-red" type="button" title="Shortcut: X">❌ Wrong</button>
+      <button id="stopRandBtn" class="cb-btn cb-gold" type="button" title="Shortcut: Space">🛑 Stop</button>
+      <button id="nextBtn" class="cb-btn" type="button" title="Shortcut: N">⏭ Next</button>
+    </div>
+
+    <!-- Floating Emoji Reactions Layer -->
+    <div id="reactionLayer" class="reaction-layer" aria-hidden="true"></div>
+
+    <!-- Custom Family Puzzle Builder Modal -->
+    <div id="builderModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="builderTitle">
+      <div class="builder-dialog marquee-frame">
+        <header class="builder-head">
+          <div>
+            <span class="qr-tag">FAMILY WORKSHOP</span>
+            <h2 id="builderTitle">Custom Family Puzzle Builder</h2>
+          </div>
+          <button id="closeBuilderBtn" class="icon-btn" type="button">✕ Close</button>
+        </header>
+
+        <div class="builder-grid">
+          <div class="builder-left">
+            <canvas id="builderPreviewCanvas" width="960" height="540" class="builder-canvas"></canvas>
+            <div class="saved-custom-list" id="savedCustomList"></div>
+          </div>
+
+          <div class="builder-right">
+            <label class="field">
+              <span>Secret Catchphrase *</span>
+              <input id="custAnswer" type="text" placeholder="e.g. DAD JOKE" maxlength="50" />
+            </label>
+            <label class="field">
+              <span>Accepted Variants (comma separated)</span>
+              <input id="custAccepted" type="text" placeholder="e.g. A DAD JOKE" />
+            </label>
+            <div class="field-pair">
+              <label class="field">
+                <span>Hint</span>
+                <input id="custHint" type="text" placeholder="Short clue for kids" />
+              </label>
+              <label class="field">
+                <span>Backdrop Theme</span>
+                <select id="custTheme">
+                  <option value="studio">Studio Blue</option>
+                  <option value="sky">Sunny Sky</option>
+                  <option value="night">Starry Night</option>
+                  <option value="warm">Warm Sunset</option>
+                  <option value="grass">Park Grass</option>
+                  <option value="ocean">Ocean</option>
+                  <option value="space">Deep Space</option>
+                  <option value="mint">Fresh Mint</option>
+                  <option value="room">Living Room</option>
+                  <option value="christmas">🎄 Snowy Christmas</option>
+                  <option value="hearth">🔥 Cozy Hearth</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="items-header">
+              <span>Canvas Items (up to 5)</span>
+              <div class="add-item-btns">
+                <button type="button" class="mini-btn" id="addEmojiItemBtn">+ Emoji</button>
+                <button type="button" class="mini-btn" id="addTextItemBtn">+ Text</button>
+                <button type="button" class="mini-btn" id="addChippyItemBtn">+ Chippy</button>
+              </div>
+            </div>
+            <div id="builderItems" class="builder-items"></div>
+
+            <div class="builder-save-row">
+              <button id="saveCustomBtn" class="primary-btn" type="button">💾 Save Family Puzzle</button>
+              <span id="builderStatus" class="builder-status"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/tv.js"></script>
+</body>
+</html>

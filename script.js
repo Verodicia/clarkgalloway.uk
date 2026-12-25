@@ -225,6 +225,39 @@ const projectsData = {
       close: '#f1c40f'
     }
   },
+  catchphrase: {
+    title: 'Catchphrase',
+    image: 'projects/catchphrase.svg',
+    chip: 'Multiplayer Party Game',
+    tag: '162 Puzzles · Live Phone Buzzers',
+    quote: '"Say what you see! Classic TV gameshow rebuilt for living rooms & live phone buzzers."',
+    desc: 'A real-time multiplayer edition of the classic UK gameshow powered by Supabase Realtime. Open the TV stage on your laptop or smart TV, scan the QR code from any phone on Wi-Fi or 5G to grab a live buzzer (or join as the Show Host MC to control timers and see secret answers). Includes 162 animated rebus puzzles, a 42-puzzle Christmas Holiday Pack, Co-op team podiums, 20-second decaying rounds, wrong-buzz steals, a 3×3 Final Board randomizer, and a 60-second 5×5 Super Catchphrase finale.',
+    meta: [
+      { label: 'PUZZLES', value: '162 Animated (+42 Xmas)' },
+      { label: 'MULTIPLAYER', value: 'Supabase Realtime · Room Codes' },
+      { label: 'CONTROLS', value: 'Phone Buzzers · Host MC Remote' }
+    ],
+    btnText: 'Play Catchphrase ↗',
+    btnUrl: 'catchphrase/',
+    target: '_self',
+    theme: {
+      backdrop: '#060c24ed',
+      border: 'rgba(255, 217, 77, 0.45)',
+      glow: 'rgba(33, 72, 184, 0.38)',
+      windowBg: '#0b143b',
+      detailsBg: 'radial-gradient(circle at 100% 0%, #1d3c9b, #0b143b 70%)',
+      chipBg: 'rgba(255, 217, 77, 0.16)',
+      chipColor: '#ffd94d',
+      chipBorder: 'rgba(255, 217, 77, 0.45)',
+      quote: '#ffe68c',
+      titleGlow: 'rgba(255, 217, 77, 0.45)',
+      btnBg: 'linear-gradient(135deg, #2148b8, #eab308)',
+      btnBorder: 'rgba(255, 217, 77, 0.5)',
+      btnShadow: 'rgba(33, 72, 184, 0.45)',
+      btnGlow: 'rgba(255, 217, 77, 0.6)',
+      close: '#ffd94d'
+    }
+  },
   fitness: {
     title: 'LG Fitness',
     image: 'projects/lgr-fitness.png',
