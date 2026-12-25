@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE CHASE — Family Edition</title>
+  <link rel="stylesheet" href="./css/tv.css" />
+</head>
+<body>
+  <div class="studio-bg" aria-hidden="true"></div>
+
+  <header class="top-bar">
+    <div class="brand">
+      <span class="brand-badge">LIVE</span>
+      <span class="brand-title">THE CHASE</span>
+      <span class="brand-sub">FAMILY EDITION</span>
+    </div>
+
+    <div id="stageHud" class="stage-hud hidden">
+      <span id="hudPot" class="hud-pill hud-gold">POT: £0</span>
+      <span id="hudPhase" class="hud-pill hud-cyan">CASH BUILDER</span>
+      <span id="hudChaser" class="hud-pill hud-red">🦁 THE BEAST</span>
+    </div>
+
+    <div class="top-actions">
+      <button id="muteBtn" class="icon-btn" type="button" title="Mute / Unmute">🔊</button>
+      <button id="fullscreenBtn" class="icon-btn" type="button" title="Toggle Fullscreen (F)">⛶</button>
+      <button id="lobbyResetBtn" class="icon-btn hidden" type="button" title="Back to Lobby">🏠</button>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- 1. LOBBY VIEW -->
+    <section id="lobbyView" class="lobby-view">
+      <div class="lobby-left">
+        <div class="panel qr-panel">
+          <span class="tag-pill">JOIN FROM ANY PHONE (WI-FI OR 5G)</span>
+          <h2>Scan to Join the Team!</h2>
+          <div class="qr-box">
+            <img id="qrImage" alt="QR Code to join The Chase" src="" />
+          </div>
+          <div class="room-bar">
+            <span id="roomCodeBadge" class="room-code">ROOM: ----</span>
+            <span id="joinUrlText" class="join-url">Generating room…</span>
+          </div>
+          <p class="qr-note">
+            Players can join as <strong>Contestants</strong>, <strong>The Chaser</strong>, or <strong>Show Host MC</strong>.
+            <button id="copyHostBtn" type="button" class="mini-btn">📋 Copy Host Link</button>
+          </p>
+        </div>
+
+        <div class="panel settings-panel">
+          <h3>Show Settings</h3>
+          <div class="set-row">
+            <span>The Chaser</span>
+            <select id="chaserSelect" class="sel-input">
+              <option value="random">🎲 Random Chaser</option>
+              <option value="beast">🦁 The Beast (Hard)</option>
+              <option value="governess">👑 The Governess (Hard)</option>
+              <option value="sinnerman">🎩 The Sinnerman (Med-Hard)</option>
+              <option value="vixen">🦊 The Vixen (Medium)</option>
+              <option value="professor">🦉 The Professor (Family)</option>
+            </select>
+          </div>
+          <div class="set-row">
+            <span>Trivia Pack</span>
+            <div class="seg-group" data-setting="pack">
+              <button type="button" data-val="all" class="active">All (150)</button>
+              <button type="button" data-val="easy">Family</button>
+              <button type="button" data-val="christmas">🎄 Xmas (30)</button>
+            </div>
+          </div>
+          <div class="set-row">
+            <span>Cash Builder</span>
+            <div class="seg-group" data-setting="cashSeconds">
+              <button type="button" data-val="60" class="active">60s Classic</button>
+              <button type="button" data-val="45">45s Quick</button>
+            </div>
+          </div>
+          <label class="toggle-row">
+            <input type="checkbox" id="quickModeCheck" />
+            <span>Quick Team Mode (1 shared Cash Builder + Chase before Final)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="lobby-right">
+        <div class="panel team-panel">
+          <div class="team-head">
+            <div>
+              <span class="tag-pill">CONTESTANT TEAM</span>
+              <h2>Who's Taking on The Chaser? (<span id="playerCount">0/8</span>)</h2>
+            </div>
+            <div class="status-pills">
+              <span id="hostPill" class="mini-pill">No Host Phone</span>
+              <span id="chaserModePill" class="mini-pill red">🤖 AI Chaser</span>
+            </div>
+          </div>
+
+          <div id="lobbyTeamGrid" class="team-grid">
+            <div class="empty-msg">📱 Scan the QR code on phones to join the team, or add a couch player below!</div>
+          </div>
+
+          <div class="team-footer">
+            <button id="addLocalBtn" class="sec-btn" type="button">➕ Add Couch Player</button>
+            <span id="tvHostNote" class="host-note hidden">🎤 Host Phone Connected — Host will start the show!</span>
+            <button id="startShowBtn" class="prim-btn" type="button">🎬 START THE CHASE!</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LIVE STAGE VIEW -->
+    <section id="stageView" class="stage-view hidden">
+      <!-- Dynamic Host Speech / Status Bar -->
+      <div class="host-bar">
+        <span class="host-mic">🎤</span>
+        <span id="hostLineText">Welcome to The Chase!</span>
+      </div>
+
+      <!-- Dramatic Center Banner Overlay -->
+      <div id="stageBanner" class="stage-banner hidden">
+        <div id="bannerTitle" class="banner-title"></div>
+        <div id="bannerSub" class="banner-sub"></div>
+      </div>
+
+      <!-- 2A. CASH BUILDER VIEW -->
+      <div id="cashBuilderView" class="stage-panel hidden">
+        <div class="cb-top">
+          <div class="cb-player">
+            <span id="cbPlayerAvatar" class="cb-avatar">😎</span>
+            <div>
+              <div class="cb-label">CASH BUILDER</div>
+              <div id="cbPlayerName" class="cb-name">Player</div>
+            </div>
+          </div>
+          <div id="cbClock" class="giant-clock">60.0</div>
+          <div class="cb-bank">
+            <div class="cb-label">CASH BUILT</div>
+            <div id="cbAmount" class="cb-amount">£0</div>
+          </div>
+        </div>
+
+        <div id="cbIntroBox" class="intro-box hidden">
+          <p id="cbIntroText">Step up to the podium! £1,000 for every correct answer!</p>
+          <button id="tvStartCbBtn" class="prim-btn" type="button">▶ START CLOCK!</button>
+        </div>
+
+        <div id="cbQuestionBox" class="q-card hidden">
+          <span id="cbCategory" class="q-cat">GENERAL</span>
+          <h2 id="cbQuestionText" class="q-text">Question appears here…</h2>
+          <div id="cbChoices" class="choices-grid"></div>
+          <div id="cbCouchActions" class="couch-row">
+            <button type="button" class="sec-btn" id="tvCbPassBtn">⏭ Pass (P)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2B. OFFERS VIEW -->
+      <div id="offersView" class="stage-panel hidden">
+        <div class="offers-head">
+          <div id="offersChaserAvatar" class="chaser-big-av">🦁</div>
+          <div>
+            <div class="cb-label">THE CHASER STEPS OUT</div>
+            <h2 id="offersChaserName" class="offers-title">THE BEAST</h2>
+            <p id="offersChaserTag" class="offers-tag">Relentless, towering, and brutally fast.</p>
+          </div>
+        </div>
+
+        <div id="offersGrid" class="offers-grid"></div>
+
+        <div class="advice-strip">
+          <span class="advice-label">💬 Team Advice:</span>
+          <div id="adviceList" class="advice-list">Waiting for teammates to weigh in…</div>
+        </div>
+      </div>
+
+      <!-- 2C. HEAD-TO-HEAD 7-STEP PURSUIT BOARD -->
+      <div id="h2hView" class="stage-panel h2h-layout hidden">
+        <div class="board-col">
+          <div class="board-title">THE CHASE BOARD</div>
+          <div id="chaseBoard" class="chase-board"></div>
+        </div>
+
+        <div class="h2h-q-col">
+          <div class="h2h-lock-bar">
+            <div id="h2hPlayerLock" class="lock-chip">Contestant: Thinking…</div>
+            <div id="h2hCountdown" class="h2h-timer hidden">5.0s</div>
+            <div id="h2hChaserLock" class="lock-chip red">Chaser: Thinking…</div>
+          </div>
+
+          <div class="q-card h2h-q-card">
+            <span id="h2hCategory" class="q-cat">TRIVIA</span>
+            <h2 id="h2hQuestionText" class="q-text">Question…</h2>
+            <div id="h2hChoices" class="choices-grid"></div>
+          </div>
+
+          <div id="h2hOutcomeBox" class="outcome-box hidden">
+            <h2 id="h2hOutcomeTitle">HOME &amp; BANKED!</h2>
+            <p id="h2hOutcomeSub"></p>
+            <button id="tvH2hNextBtn" class="prim-btn" type="button">▶ Continue</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2D. FINAL CHASE VIEW -->
+      <div id="finalView" class="stage-panel hidden">
+        <div class="final-top">
+          <div class="final-score-box team">
+            <span class="cb-label">TEAM TARGET</span>
+            <span id="finalTeamNum" class="final-num">0</span>
+          </div>
+          <div id="finalClock" class="giant-clock">2:00</div>
+          <div class="final-score-box chaser">
+            <span class="cb-label">THE CHASER</span>
+            <span id="finalChaserNum" class="final-num">0</span>
+          </div>
+        </div>
+
+        <!-- Horizontal Pursuit Ladder -->
+        <div id="finalLadder" class="final-ladder"></div>
+
+        <div id="finalIntroBox" class="intro-box hidden">
+          <h2 id="finalIntroTitle">THE FINAL CHASE</h2>
+          <p id="finalIntroSub"></p>
+          <button id="tvStartFinalBtn" class="prim-btn" type="button">▶ START 2:00 CLOCK!</button>
+        </div>
+
+        <div id="finalQBox" class="q-card hidden">
+          <div class="final-q-head">
+            <span id="finalCategory" class="q-cat">FINAL CHASE</span>
+            <span id="finalBuzzedTag" class="buzzed-tag hidden">🔔 BUZZED IN!</span>
+          </div>
+          <h2 id="finalQuestionText" class="q-text">Question…</h2>
+          <div id="finalChoices" class="choices-grid"></div>
+          <div id="finalCouchActions" class="couch-row hidden">
+            <button type="button" class="prim-btn" id="tvFinalBuzzBtn">🔔 Buzz In (Space)</button>
+            <button type="button" class="sec-btn" id="tvFinalPassBtn">⏭ Pass</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Team Roster Strip -->
+      <footer id="teamStrip" class="team-strip"></footer>
+    </section>
+
+    <!-- 3. GAME OVER VIEW -->
+    <section id="gameOverView" class="gameover-view hidden">
+      <div class="panel gameover-card">
+        <span id="goTag" class="tag-pill">SHOW COMPLETE</span>
+        <h1 id="goTitle">YOU BEAT THE CHASER!</h1>
+        <p id="goSub" class="go-sub"></p>
+        <div id="goStats" class="go-stats"></div>
+        <div class="go-actions">
+          <span id="goHostNote" class="host-note hidden">🎤 Waiting for Host to start next show…</span>
+          <button id="playAgainBtn" class="prim-btn" type="button">🎬 Play Again</button>
+          <button id="backLobbyBtn" class="sec-btn" type="button">🏠 Back to Lobby</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/tv.js"></script>
+</body>
+</html>

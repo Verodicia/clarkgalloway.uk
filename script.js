@@ -258,6 +258,39 @@ const projectsData = {
       close: '#ffd94d'
     }
   },
+  thechase: {
+    title: 'The Chase',
+    image: 'projects/the-chase.svg',
+    chip: 'Co-op TV Quiz Show',
+    tag: '150+ Trivia · 7-Step Board · Final Chase',
+    quote: '"One step ahead, or one step behind — can your team outrun The Chaser?"',
+    desc: 'A live multiplayer family edition of the iconic UK quiz show powered by Supabase Realtime. Join from any phone via QR code as a Contestant, Show Host MC, or even as a Human Chaser! Battle through the 60-second Cash Builder, take on High/Middle/Low offers with live teammate advice, race down the glowing 7-step Head-to-Head pursuit board, and survive the 2-minute Final Chase complete with live buzzers and dramatic clock-stopping Pushbacks.',
+    meta: [
+      { label: 'MODES', value: 'Cash Builder · 7-Step · Final Chase' },
+      { label: 'MULTIPLAYER', value: 'Supabase Realtime · Phone Buzzers' },
+      { label: 'CHASERS', value: '5 AI Chasers or Human Chaser' }
+    ],
+    btnText: 'Play The Chase ↗',
+    btnUrl: 'the-chase/',
+    target: '_self',
+    theme: {
+      backdrop: '#050a1eed',
+      border: 'rgba(239, 68, 68, 0.45)',
+      glow: 'rgba(56, 189, 248, 0.35)',
+      windowBg: '#081130',
+      detailsBg: 'radial-gradient(circle at 100% 0%, #3a0d1c, #081130 70%)',
+      chipBg: 'rgba(239, 68, 68, 0.18)',
+      chipColor: '#fca5a5',
+      chipBorder: 'rgba(239, 68, 68, 0.48)',
+      quote: '#bae6fd',
+      titleGlow: 'rgba(56, 189, 248, 0.45)',
+      btnBg: 'linear-gradient(135deg, #b91c1c, #0284c7)',
+      btnBorder: 'rgba(56, 189, 248, 0.5)',
+      btnShadow: 'rgba(239, 68, 68, 0.4)',
+      btnGlow: 'rgba(56, 189, 248, 0.6)',
+      close: '#38bdf8'
+    }
+  },
   fitness: {
     title: 'LG Fitness',
     image: 'projects/lgr-fitness.png',

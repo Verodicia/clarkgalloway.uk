@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#060d26" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>THE CHASE — Phone Controller</title>
+  <link rel="stylesheet" href="./css/play.css" />
+</head>
+<body>
+  <header class="p-top">
+    <span class="p-logo">🔥 THE CHASE</span>
+    <span id="connPill" class="conn-pill">Connecting…</span>
+  </header>
+
+  <main class="p-main">
+    <!-- 1. JOIN SCREEN -->
+    <section id="joinView" class="card">
+      <h1>Join The Chase!</h1>
+      <p class="sub">Team up against The Chaser — or step into The Chaser's seat!</p>
+
+      <div id="roomCodeBox" class="hidden">
+        <label class="field">
+          <span>Room Code (shown on TV)</span>
+          <input id="roomCodeInput" type="text" maxlength="6" placeholder="e.g. ABCD" autocomplete="off" style="text-transform:uppercase;letter-spacing:0.18em;font-weight:900;text-align:center;" />
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Your Name</span>
+        <input id="nameInput" type="text" maxlength="18" placeholder="e.g. Clark, Mom, Alex…" autocomplete="nickname" />
+      </label>
+
+      <div class="picker-block">
+        <span class="picker-label">Pick Your Avatar</span>
+        <div id="avatarPicker" class="avatar-grid"></div>
+      </div>
+
+      <button id="joinTeamBtn" class="big-btn cyan-btn" type="button">🚀 JOIN CONTESTANT TEAM</button>
+
+      <div class="divider"><span>OR PLAY ANOTHER ROLE</span></div>
+      <div class="alt-roles">
+        <button id="joinChaserBtn" class="outline-btn red-outline" type="button">🔥 Join as Human Chaser</button>
+        <button id="joinHostBtn" class="outline-btn gold-outline" type="button">🎤 Join as Show Host MC</button>
+      </div>
+    </section>
+
+    <!-- 2. PLAYER / HUMAN CHASER ACTIVE VIEW -->
+    <section id="playerView" class="player-view hidden">
+      <div class="me-bar">
+        <span id="meAvatar" class="me-av">😎</span>
+        <div class="me-info">
+          <div id="meName" class="me-name">Player</div>
+          <div id="meStatus" class="me-sub">LOBBY</div>
+        </div>
+        <div id="mePot" class="me-pot">£0</div>
+      </div>
+
+      <!-- Lobby Ready + Test Buzzer -->
+      <div id="pLobby" class="panel hidden">
+        <button id="testBuzzBtn" class="dome-btn dome-gold" type="button"><span>TEST<br/>BUZZER 🔔</span></button>
+        <button id="readyBtn" class="big-btn green-btn" type="button">✅ I'm Ready!</button>
+      </div>
+
+      <!-- Offer Picker (Active Contestant) -->
+      <div id="pOffers" class="panel hidden">
+        <div class="status-pill">CHOOSE YOUR OFFER!</div>
+        <div id="pOfferBtns" class="offer-stack"></div>
+      </div>
+
+      <!-- Team Advice (Other Teammates during Offers) -->
+      <div id="pAdvice" class="panel hidden">
+        <div class="status-pill">SEND ADVICE TO YOUR TEAMMATE!</div>
+        <div class="advice-grid">
+          <button type="button" class="adv-btn" data-adv="GO HIGH! 🔥">GO HIGH! 🔥</button>
+          <button type="button" class="adv-btn" data-adv="TAKE THE MIDDLE 💰">TAKE MIDDLE 💰</button>
+          <button type="button" class="adv-btn" data-adv="PLAY IT SAFE 🛡️">PLAY SAFE! 🛡️</button>
+          <button type="button" class="adv-btn" data-adv="WE NEED YOU BACK! 🙌">COME BACK! 🙌</button>
+        </div>
+      </div>
+
+      <!-- Final Chase Buzzer -->
+      <div id="pBuzzer" class="panel hidden">
+        <div id="buzzerStatus" class="status-pill">FINAL CHASE — SLAM TO ANSWER!</div>
+        <button id="buzzBtn" class="dome-btn dome-red" type="button"><span>BUZZ!</span></button>
+      </div>
+
+      <!-- A / B / C Answer Keypad -->
+      <div id="pKeypad" class="panel hidden">
+        <div id="keypadPrompt" class="status-pill">LOCK IN YOUR ANSWER!</div>
+        <div id="keypadQuestion" class="kp-q"></div>
+        <div id="keypadChoices" class="kp-choices"></div>
+        <button id="kpPassBtn" class="outline-btn hidden" type="button">⏭ PASS</button>
+      </div>
+
+      <!-- Wait Message -->
+      <div id="pWait" class="panel hidden">
+        <div id="pWaitMsg" class="wait-msg">Eyes on the TV screen!</div>
+      </div>
+    </section>
+
+    <!-- 3. SHOW HOST MC REMOTE -->
+    <section id="hostView" class="host-view hidden">
+      <div class="host-top">
+        <span class="host-tag">🎤 SHOW HOST MC REMOTE</span>
+        <div id="hostPhase" class="host-phase">LOBBY</div>
+        <div id="hostInfo" class="host-info"></div>
+      </div>
+
+      <!-- Host Lobby Settings -->
+      <div id="hostLobbyCard" class="card hidden">
+        <label class="field">
+          <span>The Chaser</span>
+          <select id="hChaserSelect" class="sel-full">
+            <option value="random">🎲 Random Chaser</option>
+            <option value="beast">🦁 The Beast (Hard)</option>
+            <option value="governess">👑 The Governess (Hard)</option>
+            <option value="sinnerman">🎩 The Sinnerman</option>
+            <option value="vixen">🦊 The Vixen</option>
+            <option value="professor">🦉 The Professor (Family)</option>
+          </select>
+        </label>
+        <div class="hl-row">
+          <span>Trivia Pack</span>
+          <div class="hl-seg" data-hset="pack">
+            <button type="button" data-val="all">All</button>
+            <button type="button" data-val="easy">Family</button>
+            <button type="button" data-val="christmas">🎄 Xmas</button>
+          </div>
+        </div>
+        <div class="hl-row">
+          <span>Cash Builder</span>
+          <div class="hl-seg" data-hset="cashSeconds">
+            <button type="button" data-val="60">60s</button>
+            <button type="button" data-val="45">45s</button>
+          </div>
+        </div>
+        <label class="hl-check">
+          <input type="checkbox" id="hQuickModeCheck" />
+          <span>Quick Team Mode (1 shared Cash Builder + Chase)</span>
+        </label>
+        <button id="hStartBtn" class="big-btn cyan-btn" type="button">🎬 START THE CHASE!</button>
+      </div>
+
+      <!-- Secret Answer Card (Host Only) -->
+      <div id="hostSecretCard" class="secret-card hidden">
+        <span class="sec-label">🔒 SECRET ANSWER (HOST ONLY)</span>
+        <div id="hostSecretAns" class="sec-ans">—</div>
+      </div>
+
+      <!-- Context-Only Dynamic Host Actions -->
+      <div id="hostActions" class="host-actions hidden"></div>
+
+      <div id="hostRoster" class="host-roster"></div>
+
+      <div class="host-footer">
+        <button id="hExitBtn" class="outline-btn red-outline hidden" type="button">🚪 Exit Game</button>
+        <button id="switchPlayerBtn" class="outline-btn" type="button">Switch to Contestant</button>
+      </div>
+    </section>
+
+    <!-- Exit Game Confirmation Modal -->
+    <div id="exitModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <h3>Exit Game?</h3>
+        <p>Are you sure you want to end this game and return everyone to the lobby?</p>
+        <div class="modal-btns">
+          <button id="exitCancelBtn" class="h-btn h-slate" type="button">Cancel</button>
+          <button id="exitConfirmBtn" class="h-btn h-red" type="button">Yes, Exit Game</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="./js/play.js"></script>
+</body>
+</html>

@@ -75,6 +75,18 @@
     {
       "source": "/catchphrase/play",
       "destination": "/catchphrase/play.html"
+    },
+    {
+      "source": "/the-chase",
+      "destination": "/the-chase/index.html"
+    },
+    {
+      "source": "/the-chase/",
+      "destination": "/the-chase/index.html"
+    },
+    {
+      "source": "/the-chase/play",
+      "destination": "/the-chase/play.html"
     }
   ]
 }
